@@ -26,7 +26,6 @@ class CrescentViewModel(private val journalStore: JournalStore) : ViewModel() {
 
     /** 고요한 모드: 별똥별·별가루·반짝임을 줄인다. 이번 실행 동안만 유지한다. */
     var calmMode by mutableStateOf(false)
-        private set
 
     val readings: StateFlow<List<ReadingRecord>> = journalStore.readings
 
@@ -43,18 +42,6 @@ class CrescentViewModel(private val journalStore: JournalStore) : ViewModel() {
 
     /** 아직 뽑지 않은 덱의 카드 인덱스 순서. 부채꼴 화면이 그린다. */
     val remainingOrder: List<Int> get() = deck?.order.orEmpty()
-
-    fun setQuestion(value: String) {
-        question = value
-    }
-
-    fun setSpread(value: SpreadKind) {
-        spread = value
-    }
-
-    fun setCalmMode(value: Boolean) {
-        calmMode = value
-    }
 
     /** 새 리딩을 시작한다. 덱을 섞고 뽑은 카드를 비운다. */
     fun startDraw(newSpread: SpreadKind, newQuestion: String) {

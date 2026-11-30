@@ -314,7 +314,7 @@ fun HomeScreen(
                         }
                         Switch(
                             checked = viewModel.calmMode,
-                            onCheckedChange = { viewModel.setCalmMode(it) },
+                            onCheckedChange = { viewModel.calmMode = it },
                             colors = SwitchDefaults.colors(
                                 checkedThumbColor = CrescentColors.OnGold,
                                 checkedTrackColor = CrescentColors.Gold,
