@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Gold crescent on the night sky. The crescent is a full disc
+         with an offset disc cut by the background colour, the same
+         trick the in-app moon uses. A single four-point star sits
+         inside the crescent's opening. -->
+    <path
+        android:fillColor="#E3B959"
+        android:pathData="M54,14 a40,40 0 1,0 0,80 a40,40 0 1,0 0,-80 Z" />
+    <path
+        android:fillColor="#0C1226"
+        android:pathData="M66,8 a40,40 0 1,0 0,92 a40,40 0 1,0 0,-92 Z" />
+    <path
+        android:fillColor="#F9E9C9"
+        android:pathData="M70,44 L72.2,50.8 L79,53 L72.2,55.2 L70,62 L67.8,55.2 L61,53 L67.8,50.8 Z" />
+    <circle
+        android:fillColor="#EEF1FA"
+        android:cx="30"
+        android:cy="30"
+        android:r="2.2" />
+    <circle
+        android:fillColor="#EEF1FA"
+        android:cx="82"
+        android:cy="78"
+        android:r="1.8" />
+</vector>

@@ -1,0 +1,8 @@
+// Top-level build file. Versions live in app/build.gradle.kts so the
+// whole app can be read from one place.
+plugins {
+    id("com.android.application") version "8.5.2" apply false
+    id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.0.21" apply false
+    id("com.android.library") version "8.5.2" apply false
+}
