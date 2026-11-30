@@ -413,7 +413,7 @@ fun JournalDetailScreen(
             text = { Text("지운 기록은 되돌릴 수 없어요.", fontSize = 14.sp) },
             confirmButton = {
                 TextButton(onClick = {
-                    viewModel.deleteReading(record.id)
+                    record?.let { viewModel.deleteReading(it.id) }
                     showDeleteDialog = false
                     onBack()
                 }) {

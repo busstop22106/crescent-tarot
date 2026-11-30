@@ -32,12 +32,14 @@ object ReadingSynthesis {
         )
     )
 
-    fun guidanceFor(card: TarotCard, reversed: Boolean): String =
-        if (card.isMajor) {
+    fun guidanceFor(card: TarotCard, reversed: Boolean): String {
+        val suit = card.suit
+        return if (suit == null) {
             majorGuidance.getValue(reversed)
         } else {
-            suitGuidance.getValue(card.suit).getValue(reversed)
+            suitGuidance.getValue(suit).getValue(reversed)
         }
+    }
 
     fun synthesize(
         spread: SpreadKind,
@@ -61,7 +63,7 @@ object ReadingSynthesis {
             val label = spread.labels[index]
             val direction = if (drawn.reversed) "역방향" else "정방향"
             paragraphs += "$label 자리에는 ${drawn.card.name}(${drawn.card.englishName})이 " +
-                "$direction으로 놓였어요. ${spread.positionMeaning(index)}이에요. " +
+                "${direction}으로 놓였어요. ${spread.positionMeaning(index)}이에요. " +
                 "${drawn.card.meaning(drawn.reversed)} " +
                 guidanceFor(drawn.card, drawn.reversed)
         }
