@@ -23,12 +23,11 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-      - name: Install SDK packages
-        run: |
-          yes | sdkmanager --licenses > /dev/null
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      # No SDK setup step: the ubuntu runner image already ships the
+      # Android SDK (platform 34 + build-tools), and the setup-android
+      # action was the step failing on every run. If a later build
+      # complains about a missing platform, add an sdkmanager step
+      # using $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.
       - name: Set up Gradle 8.7
         uses: gradle/actions/setup-gradle@v3
         with:
