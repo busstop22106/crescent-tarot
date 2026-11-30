@@ -38,7 +38,12 @@ class TarotDeckTest {
             val b = second.nextDouble()
             assertTrue(a >= 0.0 && a < 1.0)
             assertEquals(a, b, 0.0)
-            assertTrue(first.nextInt(78) in 0 until 78)
+        }
+        // nextInt 검사는 별도 인스턴스로: 위 반복 안에서 한쪽만
+        // nextInt를 부르면 두 수열의 발걸음이 어긋나 비교가 깨진다.
+        val ints = SeededRandom(1234L)
+        repeat(200) {
+            assertTrue(ints.nextInt(78) in 0 until 78)
         }
     }
 
