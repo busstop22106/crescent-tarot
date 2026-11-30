@@ -36,7 +36,7 @@ class TarotDeckTest {
         repeat(200) {
             val a = first.nextDouble()
             val b = second.nextDouble()
-            assertTrue(a in 0.0 until 1.0)
+            assertTrue(a >= 0.0 && a < 1.0)
             assertEquals(a, b, 0.0)
             assertTrue(first.nextInt(78) in 0 until 78)
         }

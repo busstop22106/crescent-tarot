@@ -40,7 +40,7 @@ class MoonPhaseTest {
         var instant = Instant.parse("2026-11-30T00:00:00Z")
         repeat(60) {
             val info = MoonPhase.forInstant(instant)
-            assertTrue(info.ageDays in 0.0 until MoonPhase.SYNODIC_MONTH_DAYS)
+            assertTrue(info.ageDays >= 0.0 && info.ageDays < MoonPhase.SYNODIC_MONTH_DAYS)
             assertTrue(info.illumination in 0.0..1.0)
             instant = instant.plusSeconds(86_400L)
         }
