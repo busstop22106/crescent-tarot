@@ -35,7 +35,9 @@ data class DrawnCard(val card: TarotCard, val reversed: Boolean)
 enum class SpreadKind(val id: String, val title: String, val labels: List<String>) {
     SINGLE("single", "오늘의 카드", listOf("오늘의 카드")),
     PAST_PRESENT_FUTURE("past-present-future", "과거 · 현재 · 미래", listOf("과거", "현재", "미래")),
-    MIND_SITUATION_ADVICE("mind-situation-advice", "마음 · 상황 · 조언", listOf("마음", "상황", "조언"));
+    MIND_SITUATION_ADVICE("mind-situation-advice", "마음 · 상황 · 조언", listOf("마음", "상황", "조언")),
+    LOVE_RELATIONSHIP("love-relationship", "애정 · 관계", listOf("나의 마음", "상대의 마음", "관계의 흐름")),
+    MONEY_ACHIEVEMENT("money-achievement", "금전 · 성취", listOf("현재", "기회", "주의할 점"));
 
     val slotCount: Int get() = labels.size
 
@@ -51,6 +53,16 @@ enum class SpreadKind(val id: String, val title: String, val labels: List<String
             0 -> "마음속에 품고 있는 것"
             1 -> "지금 마주한 상황"
             else -> "카드가 건네는 한 가지 조언"
+        }
+        LOVE_RELATIONSHIP -> when (index) {
+            0 -> "지금 내 마음이 향하는 곳"
+            1 -> "상대의 마음이 머무는 자리"
+            else -> "두 사람의 관계가 향할 수 있는 방향"
+        }
+        MONEY_ACHIEVEMENT -> when (index) {
+            0 -> "지금 일과 금전이 서 있는 자리"
+            1 -> "다가오고 있는 기회"
+            else -> "지나치기 쉬운 주의할 점"
         }
     }
 

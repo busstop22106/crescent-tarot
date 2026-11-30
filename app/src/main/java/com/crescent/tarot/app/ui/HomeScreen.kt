@@ -245,6 +245,8 @@ fun HomeScreen(
                                             SpreadKind.SINGLE -> "오늘 하루를 비추는 한 장"
                                             SpreadKind.PAST_PRESENT_FUTURE -> "흐름을 읽는 세 장"
                                             SpreadKind.MIND_SITUATION_ADVICE -> "질문에 답하는 세 장"
+                                            SpreadKind.LOVE_RELATIONSHIP -> "두 사람의 마음을 읽는 세 장"
+                                            SpreadKind.MONEY_ACHIEVEMENT -> "일과 금전의 흐름을 읽는 세 장"
                                         },
                                         color = CrescentColors.Muted,
                                         fontSize = 13.sp
