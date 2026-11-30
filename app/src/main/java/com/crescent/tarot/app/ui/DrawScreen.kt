@@ -87,6 +87,7 @@ fun DrawScreen(
     val flingBehavior = rememberSnapFlingBehavior(lazyListState)
 
     var flying by remember { mutableStateOf<DrawnCard?>(null) }
+    var pickLocked by remember { mutableStateOf(false) }
     var flyingFlipped by remember { mutableStateOf(false) }
     var flyingSettled by remember { mutableStateOf(false) }
     var burstTrigger by remember { mutableIntStateOf(0) }
@@ -106,7 +107,11 @@ fun DrawScreen(
 
     // 뽑기 연출: 날아오르기 → 뒤집기 → 별가루 → 자리로.
     LaunchedEffect(flying) {
-        val card = flying ?: return@LaunchedEffect
+        val card = flying
+        if (card == null) {
+            pickLocked = false
+            return@LaunchedEffect
+        }
         flyingFlipped = false
         flyingSettled = false
         delay(180L)
@@ -122,14 +127,23 @@ fun DrawScreen(
     }
 
     fun pickAt(listIndex: Int) {
-        if (flying != null || listIndex !in remaining.indices) return
+        if (flying != null || pickLocked) return
+        if (lazyListState.isScrollInProgress) return
+        if (listIndex !in remaining.indices) return
+        pickLocked = true
+        val drawn = viewModel.pickAt(listIndex) ?: run {
+            pickLocked = false
+            return
+        }
         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-        val drawn = viewModel.pickAt(listIndex)
         flying = drawn
         scope.launch {
-            val target = listIndex.coerceIn(0, (viewModel.remainingOrder.size - 1).coerceAtLeast(0))
-            if (viewModel.remainingOrder.isNotEmpty()) {
-                lazyListState.scrollToItem(target)
+            val rest = viewModel.remainingOrder
+            if (rest.isNotEmpty()) {
+                val target = listIndex.coerceIn(0, rest.size - 1)
+                if (target < lazyListState.layoutInfo.totalItemsCount) {
+                    lazyListState.scrollToItem(target)
+                }
             }
         }
     }

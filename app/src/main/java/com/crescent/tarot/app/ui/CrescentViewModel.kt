@@ -40,8 +40,9 @@ class CrescentViewModel(private val journalStore: JournalStore) : ViewModel() {
     var savedRecordId by mutableStateOf<String?>(null)
         private set
 
-    /** 아직 뽑지 않은 덱의 카드 인덱스 순서. 부채꼴 화면이 그린다. */
-    val remainingOrder: List<Int> get() = deck?.order.orEmpty()
+    /** 남은 카드 인덱스 순서. 매번 복사본을 돌려준다: 원본 리스트를
+     *  제자리에서 바꾸면 LazyRow가 오래된 개수를 믿고 크래시가 난다. */
+    val remainingOrder: List<Int> get() = deck?.order?.toList().orEmpty()
 
     /** 새 리딩을 시작한다. 덱을 섞고 뽑은 카드를 비운다. */
     fun startDraw(newSpread: SpreadKind, newQuestion: String) {
@@ -60,9 +61,12 @@ class CrescentViewModel(private val journalStore: JournalStore) : ViewModel() {
         deck?.shuffle()
     }
 
-    /** [position]에 있는 카드를 뽑는다. 뽑은 카드는 덱에서 빠진다. */
-    fun pickAt(position: Int): DrawnCard {
-        val drawn = requireNotNull(deck).drawAt(position)
+    /** [position]에 있는 카드를 뽑는다. 뽑은 카드는 덱에서 빠진다.
+     *  덱이 없거나 범위를 벗어나면 null을 돌려주고 아무 일도 하지 않는다. */
+    fun pickAt(position: Int): DrawnCard? {
+        val currentDeck = deck ?: return null
+        if (position !in currentDeck.order.indices) return null
+        val drawn = currentDeck.drawAt(position)
         _picked.add(drawn)
         return drawn
     }
