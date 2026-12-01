@@ -44,7 +44,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.crescent.tarot.app.data.MoonPhase
-import com.crescent.tarot.app.data.SpreadKind
 import com.crescent.tarot.app.data.TarotDeck
 import com.crescent.tarot.app.ui.theme.CrescentColors
 import java.time.LocalDate
@@ -76,7 +75,8 @@ fun HomeScreen(
         NightSkyBackground(
             moon = moon,
             modifier = Modifier.fillMaxSize(),
-            calmMode = viewModel.calmMode
+            calmMode = viewModel.calmMode,
+            showMoon = false
         )
         Column(
             Modifier
@@ -85,7 +85,7 @@ fun HomeScreen(
                 .padding(horizontal = 24.dp)
                 .padding(top = 28.dp, bottom = 32.dp)
         ) {
-            Spacer(Modifier.height(96.dp))
+            Spacer(Modifier.height(56.dp))
             Entrance(entered, delay = 0) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
@@ -198,69 +198,28 @@ fun HomeScreen(
             Entrance(entered, delay = 360) {
                 Column {
                     Text(
-                        text = "어떻게 뽑을까요?",
+                        text = "밤하늘에서 골라보세요",
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 16.sp,
                         color = CrescentColors.Ink
                     )
-                    Spacer(Modifier.height(10.dp))
-                    SpreadKind.entries.forEach { kind ->
-                        val selected = kind == selectedSpread
-                        Card(
-                            colors = CardDefaults.cardColors(
-                                containerColor = if (selected) {
-                                    CrescentColors.Gold.copy(alpha = 0.14f)
-                                } else {
-                                    CrescentColors.Card.copy(alpha = 0.7f)
-                                }
-                            ),
-                            border = BorderStroke(
-                                1.dp,
-                                if (selected) CrescentColors.Gold else CrescentColors.Line
-                            ),
-                            shape = RoundedCornerShape(16.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(bottom = 10.dp)
-                                .clickable {
-                                    selectedSpread = kind
-                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                }
-                        ) {
-                            Row(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 18.dp, vertical = 14.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(Modifier.weight(1f)) {
-                                    Text(
-                                        text = kind.title,
-                                        fontWeight = FontWeight.SemiBold,
-                                        fontSize = 16.sp,
-                                        color = CrescentColors.Ink
-                                    )
-                                    Text(
-                                        text = when (kind) {
-                                            SpreadKind.SINGLE -> "오늘 하루를 비추는 한 장"
-                                            SpreadKind.PAST_PRESENT_FUTURE -> "흐름을 읽는 세 장"
-                                            SpreadKind.MIND_SITUATION_ADVICE -> "질문에 답하는 세 장"
-                                            SpreadKind.LOVE_RELATIONSHIP -> "두 사람의 마음을 읽는 세 장"
-                                            SpreadKind.MONEY_ACHIEVEMENT -> "일과 금전의 흐름을 읽는 세 장"
-                                        },
-                                        color = CrescentColors.Muted,
-                                        fontSize = 13.sp
-                                    )
-                                }
-                                Text(
-                                    text = if (selected) "✦  ${kind.slotCount}장" else "${kind.slotCount}장",
-                                    color = if (selected) CrescentColors.Gold else CrescentColors.Muted,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.SemiBold
-                                )
-                            }
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = "천체를 누르면 바로 카드를 뽑아요.",
+                        color = CrescentColors.Muted,
+                        fontSize = 13.sp
+                    )
+                    SkyMap(
+                        moon = moon,
+                        reduceMotion = viewModel.calmMode ||
+                            rememberSkyQuality() == SkyQuality.LIGHT,
+                        onSelect = { kind ->
+                            selectedSpread = kind
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            viewModel.startDraw(kind, questionText)
+                            onStartDraw()
                         }
-                    }
+                    )
                 }
             }
             Spacer(Modifier.height(12.dp))
