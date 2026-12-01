@@ -112,8 +112,8 @@ fun CardBack(modifier: Modifier = Modifier) {
     }
 }
 
-/** 카드 앞면. 크림빛 바탕에 금빛 테두리, 큰 기호, 이름, 키워드.
- *  [compact]면 작은 슬롯·도감용으로 키워드와 아래 정보를 줄인다. */
+/** 카드 앞면. 밤하늘 그라데이션 바탕에 카드별 일러스트 장면, 이름, 키워드.
+ *  [compact]면 작은 슬롯·도감용으로 장면과 영문 이름만 보여준다. */
 @Composable
 fun CardFaceView(
     card: TarotCard,
@@ -121,72 +121,67 @@ fun CardFaceView(
     modifier: Modifier = Modifier,
     compact: Boolean = false
 ) {
+    val palette = scenePalette(card)
     Box(
         modifier = modifier
             .aspectRatio(CARD_ASPECT)
             .clip(RoundedCornerShape(16.dp))
             .background(
-                Brush.verticalGradient(
-                    listOf(CrescentColors.CardFace, CrescentColors.CardFaceEdge)
-                )
+                Brush.verticalGradient(listOf(palette.top, palette.bottom))
             )
             .border(1.dp, CrescentColors.Gold.copy(alpha = 0.8f), RoundedCornerShape(16.dp))
             .graphicsLayer { rotationZ = if (reversed) 180f else 0f }
-            .padding(if (compact) 6.dp else 14.dp),
+            .padding(if (compact) 6.dp else 12.dp),
         contentAlignment = Alignment.Center
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
             Text(
                 text = card.englishName.uppercase(),
                 fontFamily = FontFamily.Serif,
                 fontSize = if (compact) 7.sp else 10.sp,
                 letterSpacing = 1.5.sp,
-                color = CrescentColors.GoldDeep,
+                color = CrescentColors.Moonlight,
                 textAlign = TextAlign.Center,
                 maxLines = 2
             )
-            Spacer(Modifier.height(if (compact) 2.dp else 8.dp))
-            Text(
-                text = card.symbol,
-                fontFamily = FontFamily.Serif,
-                fontWeight = FontWeight.Bold,
-                fontSize = if (compact) 22.sp else 46.sp,
-                color = CrescentColors.GoldDeep,
-                textAlign = TextAlign.Center
-            )
+            Spacer(Modifier.height(if (compact) 3.dp else 6.dp))
+            Box(
+                Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(10.dp))
+                    .border(1.dp, CrescentColors.Gold.copy(alpha = 0.35f), RoundedCornerShape(10.dp))
+                    .padding(4.dp)
+            ) {
+                Canvas(Modifier.fillMaxSize()) { drawCardScene(card) }
+            }
             if (!compact) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = card.name,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 21.sp,
+                    color = CrescentColors.Ink,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(Modifier.height(2.dp))
                 Text(
                     text = card.suit?.let { "${it.koreanName} · ${it.element}" } ?: card.arcana,
                     fontSize = 11.sp,
                     color = CrescentColors.Muted,
                     textAlign = TextAlign.Center
                 )
-            }
-            Spacer(Modifier.height(if (compact) 2.dp else 8.dp))
-            Text(
-                text = card.name,
-                fontWeight = FontWeight.Bold,
-                fontSize = if (compact) 11.sp else 21.sp,
-                color = CrescentColors.OnGold,
-                textAlign = TextAlign.Center
-            )
-            if (!compact) {
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(6.dp))
                 Row {
                     card.keywords.forEachIndexed { index, keyword ->
                         if (index > 0) {
                             Text(" · ", color = CrescentColors.Muted, fontSize = 12.sp)
                         }
-                        Text(keyword, color = CrescentColors.GoldDeep, fontSize = 13.sp)
+                        Text(keyword, color = CrescentColors.Gold, fontSize = 13.sp)
                     }
                 }
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    text = card.arcana,
-                    fontSize = 11.sp,
-                    color = CrescentColors.Muted,
-                    textAlign = TextAlign.Center
-                )
             }
         }
     }
