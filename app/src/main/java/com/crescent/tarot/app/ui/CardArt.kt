@@ -610,8 +610,8 @@ private fun DrawScope.drawMajorScene(id: String, center: Offset, s: Float, accen
         "major-7" -> { // 전차 — 천막 아치, 초승달 방패, 두 바퀴
             drawArch(Offset(cx, center.y - s * 0.10f), s * 0.46f, s * 0.44f, accent)
             drawCrescent(Offset(cx, center.y + s * 0.06f), s * 0.09f, s * 0.09f, Moonlight)
-            drawCircle(Offset(cx - s * 0.26f, center.y + s * 0.32f), s * 0.08f, accent, Stroke(s * 0.03f))
-            drawCircle(Offset(cx + s * 0.26f, center.y + s * 0.32f), s * 0.08f, accent, Stroke(s * 0.03f))
+            drawCircle(accent, s * 0.08f, Offset(cx - s * 0.26f, center.y + s * 0.32f), style = Stroke(s * 0.03f))
+            drawCircle(accent, s * 0.08f, Offset(cx + s * 0.26f, center.y + s * 0.32f), style = Stroke(s * 0.03f))
             drawSparkle(Offset(cx, center.y - s * 0.34f), s * 0.06f, accent)
             drawFlower(Offset(cx - s * 0.34f, center.y + s * 0.30f), s * 0.06f, accent.copy(alpha = 0.7f), Moonlight)
         }
