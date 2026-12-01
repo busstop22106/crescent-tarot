@@ -216,14 +216,15 @@ private fun DrawScope.drawGlow(center: Offset, radius: Float, color: Color, alph
     )
 }
 
-/** 지도 위의 달. 날짜로 계산한 진짜 달 위상을 그대로 그린다.
- *  어두운 부분은 아예 그리지 않고 하늘을 비워둔다: 그림자 원반을
- *  그리면 달 옆에 검은 덩어리가 따로 떠 보이는 문제가 생긴다. */
+/** 지도 위의 달. 날짜 위상과 무관하게 항상 얇은 초승달로 그린다
+ *  (2026-12-01 사용자 지정). 어두운 부분은 아예 그리지 않고 하늘을
+ *  비워둔다: 그림자 원반을 그리면 달 옆에 검은 덩어리가 따로 떠
+ *  보이는 문제가 생긴다. */
 private fun DrawScope.drawMapMoon(center: Offset, radius: Float, moon: MoonInfo) {
     drawGlow(center, radius * 2.8f, CrescentColors.Gold, 0.30f)
-    val shadowDistance = (2f * radius * moon.illumination.toFloat()).coerceIn(0f, 2f * radius)
-    val direction = if (moon.isWaxing) -1f else 1f
-    val shadowCenter = center + Offset(direction * shadowDistance, 0f)
+    // 그림자 원반을 달 중심에서 조금만 왼쪽으로 옮기면 오른쪽에
+    // 얇은 초승달만 남는다. [moon]의 위상은 쓰지 않는다.
+    val shadowCenter = center + Offset(-radius * 0.32f, 0f)
     val crescent = crescentPath(center, radius, shadowCenter)
     drawPath(
         crescent,
