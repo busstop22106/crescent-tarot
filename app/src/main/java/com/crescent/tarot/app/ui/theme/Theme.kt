@@ -26,6 +26,12 @@ object CrescentColors {
     val OnGold = Color(0xFF131A30)
     val CardFace = Color(0xFFFFF8E7)
     val CardFaceEdge = Color(0xFFE8D9B0)
+    // 모뉴먼트밸리 방향: 밤하늘에 앉는 조형물 색. 채도를 낮춰 금빛 액센트와 겹치지 않게 한다.
+    val TerraceTop = Color(0xFF9A8FAE)
+    val TerraceFront = Color(0xFF3A4468)
+    val TerraceSide = Color(0xFF232C4A)
+    val DawnRose = Color(0xFFD9A08C)
+    val Sage = Color(0xFF9DB5A0)
 }
 
 private val ColorScheme = darkColorScheme(

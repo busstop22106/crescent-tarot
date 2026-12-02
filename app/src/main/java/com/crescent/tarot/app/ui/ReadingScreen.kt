@@ -119,8 +119,8 @@ fun ReadingScreen(
             picked.forEachIndexed { index, drawn ->
                 AnimatedVisibility(
                     visible = true,
-                    enter = fadeIn(tween(500, delayMillis = index * 200)) +
-                        slideInVertically(tween(500, delayMillis = index * 200)) { it / 3 }
+                    enter = fadeIn(tween(800, delayMillis = index * 300)) +
+                        slideInVertically(tween(800, delayMillis = index * 300)) { it / 3 }
                 ) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,

@@ -114,14 +114,14 @@ fun DrawScreen(
         }
         flyingFlipped = false
         flyingSettled = false
-        delay(180L)
+        delay(240L)
         flyingFlipped = true
         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-        delay(900L)
+        delay(1100L)
         burstTrigger++
-        delay(650L)
+        delay(750L)
         flyingSettled = true
-        delay(420L)
+        delay(500L)
         flying = null
         flyingFlipped = false
     }
@@ -308,9 +308,9 @@ fun DrawScreen(
             }
             Text(
                 text = when {
-                    viewModel.isComplete() -> "세 장을 다 뽑았어요. 달빛이 결과를 기다리고 있어요."
+                    viewModel.isComplete() -> "결과를 볼 준비가 됐어요."
                     flying != null -> "카드가 달빛을 받고 있어요."
-                    else -> "덱을 좌우로 훑어보고, 마음이 가는 카드를 눌러보세요."
+                    else -> "마음이 가는 카드를 눌러보세요."
                 },
                 color = CrescentColors.Muted,
                 fontSize = 13.sp,

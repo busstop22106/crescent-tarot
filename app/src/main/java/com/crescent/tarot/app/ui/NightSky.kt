@@ -86,7 +86,7 @@ fun NightSkyBackground(
     val time by transition.animateFloat(
         initialValue = 0f,
         targetValue = (2f * PI).toFloat(),
-        animationSpec = infiniteRepeatable(tween(7000, easing = LinearEasing)),
+        animationSpec = infiniteRepeatable(tween(11000, easing = LinearEasing)),
         label = "twinkleTime"
     )
     val density = LocalDensity.current

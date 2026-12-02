@@ -121,13 +121,13 @@ fun SkyMap(
     val time by transition.animateFloat(
         initialValue = 0f,
         targetValue = (2f * PI).toFloat(),
-        animationSpec = infiniteRepeatable(tween(9000, easing = LinearEasing)),
+        animationSpec = infiniteRepeatable(tween(16000, easing = LinearEasing)),
         label = "skyFloatTime"
     )
     val orbitAngle by transition.animateFloat(
         initialValue = 0f,
         targetValue = (2f * PI).toFloat(),
-        animationSpec = infiniteRepeatable(tween(14000, easing = LinearEasing)),
+        animationSpec = infiniteRepeatable(tween(24000, easing = LinearEasing)),
         label = "binaryOrbit"
     )
     val motionScale = if (reduceMotion) 0f else 1f
@@ -136,7 +136,7 @@ fun SkyMap(
         val mapWidth = maxWidth
         val mapHeight = maxHeight
         SKY_BODIES.forEach { body ->
-            val floatY = (sin(time * 0.9f + body.phase) * 4f * motionScale).dp
+            val floatY = (sin(time * 0.9f + body.phase) * 3f * motionScale).dp
             SkyBodyItem(
                 body = body,
                 moon = moon,
@@ -194,13 +194,8 @@ private fun SkyBodyItem(
             color = CrescentColors.Ink,
             textAlign = TextAlign.Center
         )
-        Text(
-            text = body.caption,
-            fontSize = 11.sp,
-            color = CrescentColors.Muted,
-            textAlign = TextAlign.Center,
-            maxLines = 1
-        )
+        // 설명 문구는 그리지 않는다. 천체와 이름만으로 고르게 한다.
+        // 뜻은 누른 뒤의 뽑기와 리딩에서 보여준다.
     }
 }
 

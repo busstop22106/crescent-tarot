@@ -187,7 +187,7 @@ fun CardFaceView(
     }
 }
 
-/** 뒤집기 카드. [flipped]가 되면 850ms 동안 Y축으로 돌아
+/** 뒤집기 카드. [flipped]가 되면 1100ms 동안 Y축으로 돌아
  *  뒷면에서 앞면으로 넘어간다. 90도를 지나는 순간 앞뒷면이 바뀐다. */
 @Composable
 fun FlipCard(
@@ -199,7 +199,7 @@ fun FlipCard(
 ) {
     val rotation by animateFloatAsState(
         targetValue = if (flipped) 180f else 0f,
-        animationSpec = tween(durationMillis = 850, easing = FastOutSlowInEasing),
+        animationSpec = tween(durationMillis = 1100, easing = FastOutSlowInEasing),
         label = "cardFlip",
         finishedListener = { onFlipFinished?.invoke() }
     )

@@ -3,6 +3,7 @@ package com.crescent.tarot.app.ui
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -115,6 +116,15 @@ fun HomeScreen(
                 }
             }
             Spacer(Modifier.height(28.dp))
+            Entrance(entered, delay = 60) {
+                MonumentScene(
+                    calmMode = viewModel.calmMode,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(168.dp)
+                )
+            }
+            Spacer(Modifier.height(8.dp))
             Entrance(entered, delay = 120) {
                 Card(
                     colors = CardDefaults.cardColors(
@@ -136,13 +146,6 @@ fun HomeScreen(
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 16.sp,
                                 color = CrescentColors.Ink
-                            )
-                            Spacer(Modifier.height(4.dp))
-                            Text(
-                                text = "달의 나이 ${"%.1f".format(moon.ageDays)}일 · 비치는 빛 " +
-                                    "${(moon.illumination * 100).toInt()}%",
-                                color = CrescentColors.Muted,
-                                fontSize = 13.sp
                             )
                         }
                         Column(horizontalAlignment = Alignment.End) {
@@ -203,12 +206,7 @@ fun HomeScreen(
                         fontSize = 16.sp,
                         color = CrescentColors.Ink
                     )
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        text = "천체를 누르면 바로 카드를 뽑아요.",
-                        color = CrescentColors.Muted,
-                        fontSize = 13.sp
-                    )
+                    Spacer(Modifier.height(12.dp))
                     SkyMap(
                         moon = moon,
                         reduceMotion = viewModel.calmMode ||
@@ -326,8 +324,8 @@ fun HomeScreen(
 private fun Entrance(visible: Boolean, delay: Int, content: @Composable () -> Unit) {
     AnimatedVisibility(
         visible = visible,
-        enter = fadeIn(tween(500, delayMillis = delay)) +
-            slideInVertically(tween(500, delayMillis = delay)) { it / 3 }
+        enter = fadeIn(tween(900, delayMillis = delay, easing = FastOutSlowInEasing)) +
+            slideInVertically(tween(900, delayMillis = delay, easing = FastOutSlowInEasing)) { it / 4 }
     ) {
         content()
     }
