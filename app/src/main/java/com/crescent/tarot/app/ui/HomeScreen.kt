@@ -89,7 +89,7 @@ fun HomeScreen(
             Entrance(entered, delay = 0) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text = "초승달타로",
+                        text = "달의 타로",
                         style = androidx.compose.material3.MaterialTheme.typography.displayLarge,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.fillMaxWidth()

@@ -101,7 +101,7 @@ fun CardBack(modifier: Modifier = Modifier) {
             )
         }
         Text(
-            text = "초승달타로",
+            text = "달의 타로",
             color = CrescentColors.Gold.copy(alpha = 0.75f),
             fontSize = 10.sp,
             letterSpacing = 3.sp,

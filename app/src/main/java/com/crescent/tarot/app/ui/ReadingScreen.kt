@@ -254,7 +254,7 @@ internal fun shareReadingText(
             if (drawn.reversed) "역방향" else "정방향"
     }
     val body = buildString {
-        appendLine("초승달타로 · $spreadTitle")
+        appendLine("달의 타로 · $spreadTitle")
         if (question.isNotBlank()) appendLine("질문: $question")
         appendLine(cardLines)
         appendLine()

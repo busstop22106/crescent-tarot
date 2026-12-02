@@ -10,7 +10,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-/** 초승달타로 '밤하늘' 팔레트. 타로별의 밤하늘 색을 그대로 쓴다. */
+/** 달의 타로 '밤하늘' 팔레트. 타로별의 밤하늘 색을 그대로 쓴다. */
 object CrescentColors {
     val Background = Color(0xFF0C1226)
     val BackgroundDeep = Color(0xFF080D1D)
